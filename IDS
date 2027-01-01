@@ -1,0 +1,50 @@
+
+# IDS Fundamentals (TryHackMe)
+
+Room: https://tryhackme.com/room/idsfundamentals
+
+## Core Concepts
+- **IDS vs. IPS:** An Intrusion Detection System (IDS) monitors traffic and alerts; an Intrusion Prevention System (IPS) blocks traffic.
+- **NIDS vs. HIDS:** Network IDS watches traffic across a network; Host IDS watches files, logs, and activity on one machine.
+- **Signature vs. Anomaly Detection:** Signature rules catch known attacks fast; anomaly detection flags unusual behavior against a baseline (more false positives).
+- **Offline vs. Live Capture:** Offline mode reads a saved `.pcap` for triage; live mode listens on an interface (like `lo`) in real time.
+- **Rule Separation:** Keep custom rules in `/etc/snort/rules/local.rules` instead of editing default/vendor rules.
+
+## Files & Paths
+- `/etc/snort` — Base Snort directory
+- `/etc/snort/snort.lua` — Main Snort 3 config file
+- `/etc/snort/rules/local.rules` — Custom rules file
+
+## Rule Syntax
+```text
+<action> <protocol> <src_ip> <src_port> <direction> <dst_ip> <dst_port> (<options>)
+alert icmp any any -> any any (msg:"ICMP Ping Detected"; sid:1000001; rev:1;)
+
+```
+
+* `action`: `alert`, `log`, `drop`, `reject`, `pass`
+* `protocol`: `icmp`, `tcp`, `udp`, `ip`
+* `src_ip` / `dst_ip` / ports: IPs, CIDR, variables, or `any`
+* `direction`: `->` (one-way) or `<>` (bidirectional)
+* `msg:"..."`: Alert text
+* `sid:<id>;`: Rule ID (custom rules usually `1000000+`)
+* `rev:<n>;`: Revision number
+
+## Commands & Why
+
+1. `cd /etc/snort && pwd && ls -la rules` — Confirm working directory and rule file paths before editing.
+2. `sudo nano /etc/snort/rules/local.rules` — Edit custom detection rules with root privileges.
+3. `sudo snort -T -c /etc/snort/snort.lua` — Validate config and rule syntax (`-T`) before running to catch typos early.
+4. `snort -c /etc/snort/snort.lua -R /etc/snort/rules/local.rules -r Intro_to_IDS.pcap` — Offline PCAP analysis (`-r`) with local rules (`-R`) to investigate past traffic.
+5. `sudo snort -c /etc/snort/snort.lua -R /etc/snort/rules/local.rules -i lo` — Live capture on loopback (`-i lo`).
+6. `ping -c 3 127.0.0.1` — Send ICMP traffic in a second terminal to confirm the rule triggers.
+
+## Common Fixes
+
+* `No such file or directory`: Check `pwd` and `cd /etc/snort` first.
+* Permission denied: Use `sudo` when editing system files or binding interfaces.
+* Rule not firing: Run `snort -T`, check `-R` path, and verify traffic hits the right interface (`lo` vs `eth0`).
+
+```
+
+```
