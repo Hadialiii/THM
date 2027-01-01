@@ -1,0 +1,23 @@
+I learnt about firewalls. I implemeted on the VM how we can chnage settings for various needs and how we can analyze 
+the settings set in the accounts. 
+## Day 1 — Firewall Fundamentals (TryHackMe)
+
+**Date:** [1/1/2027]
+**Time spent:** 60 min
+
+Learned:
+- Stateless vs stateful vs proxy vs NGFW firewalls
+- Default deny + narrow allow is the core rule pattern
+- Windows firewall: wf.msc, use Remote IP field to scope rules
+- Linux: iptables, nftables, ufw
+
+Practiced:
+- Checked firewall rules on my own machine
+- Tested blocking a port and verifying with a scan, then removed the rule
+
+Can explain without notes:
+Stateful vs stateless firewalls.
+
+
+
+Clean day: Y/N
